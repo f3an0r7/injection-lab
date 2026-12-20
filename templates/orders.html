@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders</title>
+</head>
+<body>
+    <h1>Your orders</h1>
+{% if orders %}
+{% for order in orders %}
+<div>
+    <P>User ID : {{order.ID}}</P>
+    <p>Order ID: {{order.ORDER_ID}} </p>
+    <p>Order name: {{order.ORDER_NAME}} </p>
+    <p>Order status: {{order.ORDER_STATUS}}</p>
+</div>
+{% endfor %}
+{% else %}
+<p>No orders !</p>
+<form action="/orders" method="get">
+    <input type="number" name="orderid" placeholder="Enter your order ID">
+    <button type="submit">Search</button>
+</form>
+{% endif %}
+</body>
+</html>

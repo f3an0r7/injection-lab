@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ping</title>
+</head>
+<body>
+    <h1>Ping</h1>
+    {% if host %}
+    <p>Pinged : {{host}}</p>
+    <p>Output : {{output}} </p>
+    <p>Error : {{error}} </p>
+    {% else %}
+    <form action="/ping" method="get">
+        <input type="text" name="host" placeholder="Enter the host to ping">
+        <button type="submit">Ping</button>
+    </form>
+    {% endif %}
+</body>
+</html>
