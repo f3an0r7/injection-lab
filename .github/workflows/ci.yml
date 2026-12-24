@@ -47,8 +47,8 @@ jobs:
         uses: PyCQA/bandit-action@ca64e96d362b1764a98d841aaf3a4b1e2d690c7b #v1
         with:
           targets: "."
-          severity: "medium"
-          confidence: "medium"
+          severity: "low"
+          confidence: "low"
 
   test:
     if: github.ref == 'refs/heads/fix' || (github.event_name == 'pull_request' && github.base_ref == 'fix')
