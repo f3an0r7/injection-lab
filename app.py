@@ -188,7 +188,7 @@ def ping():
             text=True,
             timeout=10
         )
-    html = render_template("ping.html", host=host, output=result.stdout, error=result.stderr)
+    html = render_template("ping.html", host="host")
     return html
     # return f"pinged : {host}\n output : {result.stdout}\n error : {result.stderr}"
 
