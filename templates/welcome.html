@@ -6,7 +6,10 @@
     <title>Welcome</title>
 </head>
 <body>
-    <form action="/welcome" method="get">
+    {% if username %}
+    <p>Hello, {{username}}</p>
+    {% endif %}
+    <form action="/hello" method="get">
         <input type="text" name="username" placeholder="Enter name">
         <button type="submit">Enter</button>
     </form>

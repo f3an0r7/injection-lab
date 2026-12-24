@@ -161,10 +161,10 @@ def getorders():
 
     if not orderid :
          return render_template("orders.html")
-    q= text(f"SELECT * FROM ORDERS WHERE ORDER_ID={orderid} AND USERNAME= :username")
+    q= text(f"SELECT * FROM ORDERS WHERE ORDER_ID= :orderid AND USERNAME= :username")
     try:
 
-        res = db.session.execute(q, {"username": username})
+        res = db.session.execute(q, {"username": username, "orderid": orderid})
         orders=res.fetchall()
         html = render_template("orders.html",orders=orders, error=res.fetchone())
         return html
@@ -181,7 +181,13 @@ def ping():
     host = request.args.get("host")
     if not host:
          return render_template("ping.html")
-    result = subprocess.run(f"ping -c 4 {host}",shell=True, capture_output=True)
+    result = subprocess.run(
+            ["ping", "-c", "4", host],
+            shell=False,
+            capture_output=True,
+            text=True,
+            timeout=10
+        )
     html = render_template("ping.html", host=host, output=result.stdout, error=result.stderr)
     return html
     # return f"pinged : {host}\n output : {result.stdout}\n error : {result.stderr}"
@@ -193,7 +199,7 @@ def hello():
     if not name:
          html = render_template("welcome.html")
          return html
-    html = render_template_string(f"<h1>Welcome, {name}</h1>")
+    html = render_template("welcome.html", username=name)
     return html
 
 @app.route("/dashboard")
