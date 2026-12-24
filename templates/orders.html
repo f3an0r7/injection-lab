@@ -23,5 +23,9 @@
     <button type="submit">Search</button>
 </form>
 {% endif %}
+{% if error %}
+    <h3>Database Error</h3>
+    <pre>{{ error }}</pre>
+{% endif %}
 </body>
 </html>
